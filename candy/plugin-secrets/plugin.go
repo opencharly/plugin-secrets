@@ -55,11 +55,12 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 // plugin.providers declaration still lists command:secrets (CLI-grammar prescan + baked
 // `.providers` manifest).
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta("2026.178.2100",
+	return sdk.NewMeta(
 		[]sdk.ProvidedCapability{
 			{Class: "verb", Word: "credential", InputDef: ""},
 		},
-		schemaFS)
+		schemaFS,
+	)
 }
 
 // CliMain is the plugin's CLI entrypoint (command:secrets dispatch — `charly secrets …`).
